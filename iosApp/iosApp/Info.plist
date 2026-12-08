@@ -12,6 +12,8 @@
 	<string>$(GAMERO_WEB_URL)</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Hovel uses the camera when you turn on your video in a meeting or scan a code to sign in.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Hovel uses your location to find grocery stores near you when you choose Find a branch.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Hovel uses the microphone when you dictate, talk to a companion, or join a meeting.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>

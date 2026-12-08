@@ -581,6 +581,16 @@ only to the trusted Hovel page, with the rule in
   `NSMicrophoneUsageDescription`). The camera's string names both uses:
   video in a meeting, and a scan of a code. The Mac app has no scanner, so
   its string (see [desktop.md](desktop.md#usage-strings)) names meetings only.
+- Location has a usage string too (`NSLocationWhenInUseUsageDescription`), for
+  Find a branch in a grocery list's Store details. The page asks through the
+  web view's own `navigator.geolocation`; `MediaUIDelegate` has no part in it.
+  Without the string the request is never answered: the page gives up after
+  10 seconds and searches by name only. With it, a person sees two prompts the
+  first time (iPhone Duo simulator, 2026-12-07): the system's, with the usage
+  string, then the web view's own, which names the page's host. Declining the
+  system's skips the second. Later uses in the same run of the app ask nothing.
+  Whether the web view asks again after a relaunch, once the system's answer
+  is "While Using App", is not measured.
 - `mediaWebViewFactory` makes the WKWebView, through the `webViewFactory` that
   `App` takes. It sets `allowsInlineMediaPlayback`. Without it, the camera
   video shows black ([WebKit bug 220184](https://bugs.webkit.org/show_bug.cgi?id=220184)).
